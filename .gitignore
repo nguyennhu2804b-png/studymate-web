@@ -1,0 +1,8 @@
+# File hệ thống & IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# File cấu hình nhạy cảm (nếu sau này tách file .env)
+.env
