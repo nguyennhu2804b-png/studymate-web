@@ -35,7 +35,7 @@ if (!empty($_SESSION['cart']) && is_array($_SESSION['cart'])) {
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
     <!-- CSS chung của toàn web -->
-    <link rel="stylesheet" href="<?= $rootPath ?>assets/css/style.css">
+   <link rel="stylesheet" href="<?= $rootPath ?>assets/css/style.css?v=2">
 </head>
 <body>
 
@@ -97,19 +97,35 @@ if (!empty($_SESSION['cart']) && is_array($_SESSION['cart'])) {
 
         <!-- Thanh Menu điều hướng -->
         <nav class="main-nav" id="mainNav">
-            <div class="container">
-                <ul class="nav-list">
-                    <li><a href="<?= $rootPath ?>index.php" class="<?= $activePage === 'home' ? 'active' : '' ?>">Trang chủ</a></li>
-                    <li><a href="<?= $rootPath ?>pages/products.php?cat=giao-trinh" class="<?= $activePage === 'giao-trinh' ? 'active' : '' ?>">Sách giáo trình</a></li>
-                    <li><a href="<?= $rootPath ?>pages/products.php?cat=ngoai-ngu" class="<?= $activePage === 'ngoai-ngu' ? 'active' : '' ?>">Sách ngoại ngữ</a></li>
-                    <li><a href="<?= $rootPath ?>pages/products.php?cat=ky-nang" class="<?= $activePage === 'ky-nang' ? 'active' : '' ?>">Sách kỹ năng</a></li>
-                    <li><a href="<?= $rootPath ?>pages/products.php?cat=van-phong-pham" class="<?= $activePage === 'vpp' ? 'active' : '' ?>">Văn phòng phẩm</a></li>
-                    <li><a href="<?= $rootPath ?>pages/products.php?cat=combo" class="<?= $activePage === 'combo' ? 'active' : '' ?>">Combo học tập</a></li>
-                    <li><a href="<?= $rootPath ?>pages/about.php" class="<?= $activePage === 'about' ? 'active' : '' ?>">Giới thiệu</a></li>
-                    <li><a href="#footer-contact">Liên hệ</a></li>
+    <div class="container">
+        <ul class="nav-list">
+            <li><a href="<?= $rootPath ?>index.php" class="<?= $activePage === 'home' ? 'active' : '' ?>">Trang chủ</a></li>
+            <li class="has-sub">
+                <a href="<?= $rootPath ?>pages/products.php?cat=sach">Sách ▾</a>
+                <ul class="sub-menu">
+                    <li><a href="<?= $rootPath ?>pages/products.php?cat=giao-trinh">Sách giáo trình</a></li>
+                    <li><a href="<?= $rootPath ?>pages/products.php?cat=chuyen-nganh">Sách chuyên ngành</a></li>
+                    <li><a href="<?= $rootPath ?>pages/products.php?cat=ngoai-ngu">Sách ngoại ngữ và luyện thi</a></li>
+                    <li><a href="<?= $rootPath ?>pages/products.php?cat=ky-nang">Sách kỹ năng</a></li>
+                    <li><a href="<?= $rootPath ?>pages/products.php?cat=van-hoc">Sách văn học</a></li>
+                    <li><a href="<?= $rootPath ?>pages/products.php?cat=thieu-nhi">Sách thiếu nhi</a></li>
+                    <li><a href="<?= $rootPath ?>pages/products.php?cat=ngoai-van">Sách ngoại văn</a></li>
                 </ul>
-            </div>
-        </nav>
+            </li>
+            <li class="has-sub">
+                <a href="<?= $rootPath ?>pages/products.php?cat=van-phong-pham">Văn phòng phẩm ▾</a>
+                <ul class="sub-menu">
+                    <li><a href="<?= $rootPath ?>pages/products.php?cat=so-tay-giay">Sổ tay &amp; giấy viết</a></li>
+                    <li><a href="<?= $rootPath ?>pages/products.php?cat=but-dung-cu">Bút &amp; dụng cụ học tập</a></li>
+                    <li><a href="<?= $rootPath ?>pages/products.php?cat=phu-kien">Phụ kiện bàn học</a></li>
+                </ul>
+            </li>
+            <li><a href="<?= $rootPath ?>pages/products.php?cat=combo">Combo học tập</a></li>
+            <li><a href="<?= $rootPath ?>pages/about.php">Giới thiệu</a></li>
+            <li><a href="#footer-contact">Liên hệ</a></li>
+        </ul>
+    </div>
+</nav>
     </header>
 
     <main class="site-main">
