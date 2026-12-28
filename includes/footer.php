@@ -28,6 +28,10 @@ $rootPath = $rootPath ?? './';
                         <i class="fa-brands fa-tiktok"></i>
                         <span>StudyMate</span>
                     </a>
+                    <a href="https://instagram.com" target="_blank" rel="noopener" class="social-pill" title="Instagram StudyMate">
+    <i class="fa-brands fa-instagram"></i>
+    <span>StudyMate</span>
+</a>
                 </div>
             </div>
 
@@ -36,7 +40,7 @@ $rootPath = $rootPath ?? './';
                 <h4 class="footer-title">Danh mục</h4>
                 <ul class="footer-links">
                     <li><a href="<?= $rootPath ?>pages/products.php?cat=giao-trinh">Sách giáo trình &amp; học tập</a></li>
-                    <li><a href="<?= $rootPath ?>pages/products.php?cat=ngoai-ngu">Sách ngoại ngữ – Luyện thi</a></li>
+                    <li><a href="<?= $rootPath ?>pages/products.php?cat=ngoai-ngu">Sách ngoại ngữ và luyện thi</a></li>
                     <li><a href="<?= $rootPath ?>pages/products.php?cat=ky-nang">Sách kỹ năng sống</a></li>
                     <li><a href="<?= $rootPath ?>pages/products.php?cat=van-phong-pham">Văn phòng phẩm</a></li>
                     <li><a href="<?= $rootPath ?>pages/products.php?cat=combo">Combo tiết kiệm</a></li>
@@ -82,7 +86,7 @@ $rootPath = $rootPath ?? './';
         <div class="footer-bottom">
             <div class="container footer-bottom__inner">
                 <p>&copy; <?= date('Y') ?> <strong>StudyMate</strong>. Đồ án môn Thương mại điện tử – Nhóm 9.</p>
-                <p>Facebook / Zalo / TikTok: <strong>StudyMate</strong></p>
+                <p>Facebook / Zalo / TikTok / Instagram : <strong>StudyMate</strong></p>
             </div>
         </div>
     </footer>
