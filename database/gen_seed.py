@@ -1,0 +1,50 @@
+# Sinh database/seed.sql và database/danh_sach_anh.csv:  python database/gen_seed.py
+import csv, os, random
+random.seed(9)
+D = os.path.dirname(os.path.abspath(__file__))
+# Mỗi dòng: Tên|Tác giả (hoặc thương hiệu)|Năm xuất bản lần đầu
+DATA = {
+'van-hoc': """Dế Mèn phiêu lưu ký|Tô Hoài|1941;Số đỏ|Vũ Trọng Phụng|1936;Tắt đèn|Ngô Tất Tố|1937;Bỉ vỏ|Nguyên Hồng|1938;Những ngày thơ ấu|Nguyên Hồng|1940;Vang bóng một thời|Nguyễn Tuân|1940;Gió lạnh đầu mùa|Thạch Lam|1937;Hà Nội băm sáu phố phường|Thạch Lam|1943;Đất rừng phương Nam|Đoàn Giỏi|1957;Nỗi buồn chiến tranh|Bảo Ninh|1990;Mắt biếc|Nguyễn Nhật Ánh|1990;Cô gái đến từ hôm qua|Nguyễn Nhật Ánh|1989;Tôi thấy hoa vàng trên cỏ xanh|Nguyễn Nhật Ánh|2010;Cánh đồng bất tận|Nguyễn Ngọc Tư|2005;Thời xa vắng|Lê Lựu|1986;Mùa lá rụng trong vườn|Ma Văn Kháng|1985;Nhà giả kim|Paulo Coelho|1988;Hoàng tử bé|Antoine de Saint-Exupéry|1943;Rừng Na Uy|Haruki Murakami|1987;Kafka bên bờ biển|Haruki Murakami|2002;Ông già và biển cả|Ernest Hemingway|1952;Bố già|Mario Puzo|1969;Giết con chim nhại|Harper Lee|1960;Trăm năm cô đơn|Gabriel García Márquez|1967;Những người khốn khổ|Victor Hugo|1862;Tội ác và hình phạt|Fyodor Dostoevsky|1866;Chiến tranh và hòa bình|Lev Tolstoy|1869;Kiêu hãnh và định kiến|Jane Austen|1813;Jane Eyre|Charlotte Brontë|1847;Đồi gió hú|Emily Brontë|1847;Không gia đình|Hector Malot|1878;Bắt trẻ đồng xanh|J. D. Salinger|1951""",
+'ky-nang': """Đắc nhân tâm|Dale Carnegie|1936;Quẳng gánh lo đi và vui sống|Dale Carnegie|1948;7 thói quen để thành đạt|Stephen R. Covey|1989;Nghĩ giàu và làm giàu|Napoleon Hill|1937;Người giàu có nhất thành Babylon|George S. Clason|1926;Cha giàu cha nghèo|Robert Kiyosaki|1997;Atomic Habits - Thay đổi tí hon|James Clear|2018;Tư duy nhanh và chậm|Daniel Kahneman|2011;Sức mạnh của thói quen|Charles Duhigg|2012;Deep Work - Làm ra làm chơi ra chơi|Cal Newport|2016;Đi tìm lẽ sống|Viktor E. Frankl|1946;Tâm lý học đám đông|Gustave Le Bon|1895;Khởi nghiệp tinh gọn|Eric Ries|2011;Từ tốt đến vĩ đại|Jim Collins|2001;Chiến lược đại dương xanh|W. Chan Kim, Renée Mauborgne|2005;Không bao giờ là thất bại! Tất cả là thử thách|Chung Ju-yung|1991;Dám bị ghét|Kishimi Ichiro, Koga Fumitake|2013;Tâm lý học về tiền|Morgan Housel|2020;Tuổi trẻ đáng giá bao nhiêu|Rosie Nguyễn|2016;Trên đường băng|Tony Buổi Sáng|2015;Cà phê cùng Tony|Tony Buổi Sáng|2014;Mindset - Tâm lý học thành công|Carol S. Dweck|2006;Ăn con ếch đó|Brian Tracy|2001;Sức mạnh của hiện tại|Eckhart Tolle|1997""",
+'thieu-nhi': """Cho tôi xin một vé đi tuổi thơ|Nguyễn Nhật Ánh|2008;Kính vạn hoa|Nguyễn Nhật Ánh|1995;Quê nội|Võ Quảng|1974;Tuổi thơ dữ dội|Phùng Quán|1988;Totto-chan bên cửa sổ|Kuroyanagi Tetsuko|1981;Harry Potter và Hòn đá Phù thủy|J. K. Rowling|1997;Harry Potter và Phòng chứa Bí mật|J. K. Rowling|1998;Charlie và nhà máy sôcôla|Roald Dahl|1964;Matilda|Roald Dahl|1988;Pippi Tất Dài|Astrid Lindgren|1945;Những cuộc phiêu lưu của Tom Sawyer|Mark Twain|1876;Alice ở xứ sở diệu kỳ|Lewis Carroll|1865;Đảo giấu vàng|Robert Louis Stevenson|1883;Peter Pan|J. M. Barrie|1911;Khu vườn bí mật|Frances Hodgson Burnett|1911;Anne tóc đỏ dưới chái nhà xanh|L. M. Montgomery|1908;Những tấm lòng cao cả|Edmondo De Amicis|1886;Chuyện con mèo dạy hải âu bay|Luis Sepúlveda|1996""",
+'ngoai-van': """The Great Gatsby|F. Scott Fitzgerald|1925;1984|George Orwell|1949;Animal Farm|George Orwell|1945;Brave New World|Aldous Huxley|1932;Fahrenheit 451|Ray Bradbury|1953;Of Mice and Men|John Steinbeck|1937;Lord of the Flies|William Golding|1954;The Hobbit|J. R. R. Tolkien|1937;The Fellowship of the Ring|J. R. R. Tolkien|1954;Dune|Frank Herbert|1965;Sapiens|Yuval Noah Harari|2011;Homo Deus|Yuval Noah Harari|2015;A Brief History of Time|Stephen Hawking|1988;The Kite Runner|Khaled Hosseini|2003;Life of Pi|Yann Martel|2001;Little Women|Louisa May Alcott|1868;Dracula|Bram Stoker|1897;Frankenstein|Mary Shelley|1818;Moby-Dick|Herman Melville|1851;Emma|Jane Austen|1815""",
+'ngoai-ngu': """English Grammar in Use|Raymond Murphy|1985;Essential Grammar in Use|Raymond Murphy|1990;Advanced Grammar in Use|Martin Hewings|1999;English Vocabulary in Use Elementary|Michael McCarthy, Felicity O'Dell|1999;Oxford Word Skills Basic|Ruth Gairns, Stuart Redman|2008;Understanding and Using English Grammar|Betty S. Azar|1981;Cambridge IELTS 15|Cambridge|2020;Cambridge IELTS 16|Cambridge|2021;Cambridge IELTS 17|Cambridge|2022;Cambridge IELTS 18|Cambridge|2023;Barron's Essential Words for the TOEFL|Steven J. Matthiesen|1993;4000 Essential English Words 1|Paul Nation|2009;Minna no Nihongo Sơ cấp 1|3A Network|1998;Minna no Nihongo Sơ cấp 2|3A Network|1998;Giáo trình Hán ngữ Quyển 1|Dương Ký Châu|1999;Grammaire progressive du français|Maïa Grégoire|1995""",
+'giao-trinh': """Calculus|James Stewart|1987;Linear Algebra and Its Applications|David C. Lay|1994;University Physics|Young, Freedman|1949;Chemistry: The Central Science|Brown, LeMay|1977;Principles of Economics|N. Gregory Mankiw|1998;Principles of Marketing|Philip Kotler, Gary Armstrong|1980;Fundamentals of Corporate Finance|Ross, Westerfield, Jordan|1991;Management|Stephen P. Robbins|1984;Organizational Behavior|Stephen P. Robbins|1979;Campbell Biology|Neil Campbell, Jane Reece|1987;Giáo trình Triết học Mác - Lênin|Bộ Giáo dục và Đào tạo|2021;Giáo trình Kinh tế chính trị Mác - Lênin|Bộ Giáo dục và Đào tạo|2021;Giáo trình Chủ nghĩa xã hội khoa học|Bộ Giáo dục và Đào tạo|2021;Giáo trình Tư tưởng Hồ Chí Minh|Bộ Giáo dục và Đào tạo|2021;Giáo trình Lịch sử Đảng Cộng sản Việt Nam|Bộ Giáo dục và Đào tạo|2021""",
+'chuyen-nganh': """Clean Code|Robert C. Martin|2008;Clean Architecture|Robert C. Martin|2017;The Pragmatic Programmer|Andrew Hunt, David Thomas|1999;Design Patterns|Gamma, Helm, Johnson, Vlissides|1994;Introduction to Algorithms|Cormen, Leiserson, Rivest, Stein|1990;Database System Concepts|Silberschatz, Korth, Sudarshan|1986;Operating System Concepts|Silberschatz, Galvin, Gagne|1983;Computer Networking: A Top-Down Approach|Kurose, Ross|2000;Artificial Intelligence: A Modern Approach|Russell, Norvig|1995;Code Complete|Steve McConnell|1993;Refactoring|Martin Fowler|1999;Head First Design Patterns|Eric Freeman, Elisabeth Robson|2004;Electronic Commerce|Gary P. Schneider|2000;Don't Make Me Think|Steve Krug|2000;The Design of Everyday Things|Don Norman|1988""",
+}
+# Văn phòng phẩm: mặt hàng mẫu (tên x biến thể), giá theo nhóm
+def mix(items, variants): return [(f'{n} {v}', b, None) for n, b in items for v in variants]
+DATA['so-tay-giay'] = mix([('Vở kẻ ngang','Campus'),('Sổ lò xo A5','Hồng Hà'),('Sổ bìa da','Deli'),('Giấy note','Deli'),('Giấy in A4','Double A')], ['loại mỏng','loại vừa','loại dày'])
+DATA['but-dung-cu'] = mix([('Bút bi','Thiên Long'),('Bút gel','Pentel'),('Bút chì','Staedtler'),('Bút dạ quang','Thiên Long'),('Thước kẻ','Deli'),('Tẩy','Staedtler'),('Bút xóa','Thiên Long')], ['(1 cái)','(bộ 5)','(hộp 12)'])
+DATA['phu-kien'] = mix([('Đèn bàn học','Rạng Đông'),('Hộp đựng bút','Deli'),('Kẹp sách','StudyMate'),('Giá đỡ sách','Deli'),('Kệ sách mini','Deli'),('Túi đựng tài liệu','Deli'),('Bình nước','Lock&Lock'),('Balo học sinh','Miti')], ['màu trắng','màu xanh'])
+DATA['combo'] = [(f'Combo {n}','StudyMate',None) for n in ['tân sinh viên','mùa thi cuối kỳ','luyện IELTS','học tiếng Nhật','sổ tay và bút','bé vào lớp 1','dân lập trình','góc học tập']]
+PRICE = {'van-hoc':(60,220),'ky-nang':(70,190),'thieu-nhi':(45,160),'ngoai-van':(120,320),'ngoai-ngu':(90,280),'giao-trinh':(60,450),'chuyen-nganh':(180,650),'so-tay-giay':(10,90),'but-dung-cu':(5,120),'phu-kien':(25,350),'combo':(150,600)}
+CATS = [(1,'sach','Sách',None),(2,'van-phong-pham','Văn phòng phẩm',None),(3,'combo','Combo học tập',None)]
+for i,(s,n) in enumerate([('giao-trinh','Sách giáo trình'),('chuyen-nganh','Sách chuyên ngành'),('ngoai-ngu','Ngoại ngữ & luyện thi'),('ky-nang','Sách kỹ năng'),('van-hoc','Sách văn học'),('thieu-nhi','Sách thiếu nhi'),('ngoai-van','Sách ngoại văn')],4): CATS.append((i,s,n,1))
+for i,(s,n) in enumerate([('so-tay-giay','Sổ tay & giấy viết'),('but-dung-cu','Bút & dụng cụ học tập'),('phu-kien','Phụ kiện bàn học')],11): CATS.append((i,s,n,2))
+CID = {c[1]:c[0] for c in CATS}
+def q(v): return 'NULL' if v is None else str(v) if isinstance(v,int) else "'"+v.replace("\\","\\\\").replace("'","''")+"'"
+def row(*v): return '('+','.join(map(q,v))+')'
+prods, lots, sheet, pid = [], [], [], 0
+for slug, data in DATA.items():
+    if isinstance(data, str):
+        data = [(a,b,int(c)) for a,b,c in (x.split('|') for x in data.split(';'))]
+    for name, author, year in data:
+        pid += 1; code = f'SP{pid:03d}'
+        lang = None if year is None else 'Tiếng Anh' if slug in ('ngoai-van','chuyen-nganh') or (slug in ('giao-trinh','ngoai-ngu') and not name.startswith(('Giáo trình','Minna'))) else 'Tiếng Việt'
+        if name.startswith('Grammaire'): lang = 'Tiếng Pháp'
+        if name.startswith('Minna'): lang = 'Tiếng Nhật'
+        if name.startswith('Giáo trình Hán'): lang = 'Tiếng Trung'
+        price = random.randint(*PRICE[slug]) * 1000
+        prods.append(row(pid, code, CID[slug], name, author, year, lang, price))
+        sheet.append((code, f'{code}.jpg', name, author))
+        for k in range(random.choice([1,1,2])):
+            qty = 0 if pid % 23 == 0 else random.randint(5,60)
+            lots.append(row(pid, f'{code}-L{k+1}', f'2026-{random.randint(1,12):02d}-{random.randint(1,28):02d}', price*6//10, qty, qty))
+with open(f'{D}/seed.sql','w',encoding='utf-8') as f:
+    f.write('-- Dữ liệu mẫu (giá, lô, tồn kho là giả lập). Import SAU schema.sql\nSET NAMES utf8mb4;\nUSE studymate_db;\n')
+    for head, rows in [('categories (id,slug,name,parent_id)',[row(*c) for c in CATS]),('products (id,code,category_id,name,author,publish_year,language,price)',prods),('batches (product_id,batch_code,import_date,import_price,quantity_in,quantity_left)',lots)]:
+        f.write(f'INSERT INTO {head} VALUES\n' + ',\n'.join(rows) + ';\n')
+with open(f'{D}/danh_sach_anh.csv','w',encoding='utf-8-sig',newline='') as f:
+    w = csv.writer(f); w.writerow(['Mã','Tên file ảnh','Tên sản phẩm','Tác giả/Thương hiệu']); w.writerows(sheet)
+print(pid, 'sản phẩm,', len(lots), 'lô')
