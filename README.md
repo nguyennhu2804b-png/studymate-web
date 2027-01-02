@@ -5,6 +5,10 @@
 2. Tạo CSDL tên `studymate_db` trong phpMyAdmin và import file `.sql` của nhóm.
 3. Kiểm tra tài khoản MySQL trong `config/db.php` (mặc định `root`, mật khẩu rỗng).
 4. Mở trình duyệt: `http://localhost/studymate/`
+5. Import file cơ sở dữ liệu trong phpMyAdmin (http://localhost/phpmyadmin):
+   - Bật **Apache** và **MySQL** trong XAMPP.
+   - Vào tab **Import**, chọn `database/schema.sql`, bấm **Import** (làm bước này trước).
+   - Tiếp tục import `database/seed.sql` để nạp 200 sản phẩm mẫu.
 
 ## 2. Quy ước làm việc Git (BẮT BUỘC)
 - **KHÔNG code và push trực tiếp lên nhánh `main`.**
