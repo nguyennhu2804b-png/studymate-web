@@ -51,6 +51,8 @@ $rootPath = $rootPath ?? './';
             <div class="footer-col">
                 <h4 class="footer-title">Hỗ trợ khách hàng</h4>
                 <ul class="footer-links">
+                    <li><a href="<?= $rootPath ?>pages/b2b.php">Đăng ký mua sỉ </a></li>
+                    <li><a href="<?= $rootPath ?>pages/appointment.php">Đặt lịch hẹn</a></li>
                     <li><a href="<?= $rootPath ?>pages/policy-auth.php">Cam kết sách chính hãng</a></li>
                     <li><a href="<?= $rootPath ?>pages/policy-shipping.php">Chính sách giao hàng</a></li>
                     <li><a href="<?= $rootPath ?>pages/policy-return.php">Chính sách đổi trả &amp; hoàn tiền</a></li>

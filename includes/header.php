@@ -80,6 +80,10 @@ if (!empty($_SESSION['cart']) && is_array($_SESSION['cart'])) {
                         <i class="fa-regular fa-user"></i>
                         <span>Đăng nhập</span>
                     </a>
+                    <a href="<?= $rootPath ?>pages/register.php" class="action-link">
+                        <i class="fa-solid fa-user-plus"></i>
+                        <span>Đăng ký</span>
+                    </a>
                 <?php endif; ?>
 
                 <a href="<?= $rootPath ?>pages/cart.php" class="action-link action-cart">
@@ -121,6 +125,7 @@ if (!empty($_SESSION['cart']) && is_array($_SESSION['cart'])) {
                 </ul>
             </li>
             <li><a href="<?= $rootPath ?>pages/products.php?cat=combo">Combo học tập</a></li>
+            <li><a href="<?= $rootPath ?>pages/b2b.php" class="<?= $activePage === 'b2b' ? 'active' : '' ?>">Mua sỉ </a></li>
             <li><a href="<?= $rootPath ?>pages/about.php">Giới thiệu</a></li>
             <li><a href="#footer-contact">Liên hệ</a></li>
         </ul>
